@@ -10,7 +10,7 @@ issueTrackerURL="https://github.com/astryxion/Travelers-Titles"
     credits="${mod_credits}"
     authors="Astryxion"
     description="${mod_description}"
-    logoFile="icon.png"
+    iconFile="icon.png"
     displayURL="https://github.com/astryxion/Travelers-Titles"
 
 [[dependencies.${mod_id}]]

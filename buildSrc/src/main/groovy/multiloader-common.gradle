@@ -4,7 +4,7 @@ plugins {
 
 base {
     archivesName = "${mod_name}"
-    version = "${mc_version}-${project.name}-${project.version}"
+    version = "26.4-${project.name}-${project.version}"
 }
 
 group = maven_group

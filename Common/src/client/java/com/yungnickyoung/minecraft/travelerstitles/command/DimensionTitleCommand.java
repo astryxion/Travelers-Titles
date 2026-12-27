@@ -6,20 +6,20 @@ import com.yungnickyoung.minecraft.travelerstitles.TravelersTitlesClient;
 import com.yungnickyoung.minecraft.travelerstitles.TravelersTitlesCommon;
 import net.minecraft.commands.CommandBuildContext;
 import net.minecraft.commands.CommandSourceStack;
+import net.minecraft.commands.CommandPermissionLevels;
 import net.minecraft.commands.Commands;
 import net.minecraft.commands.arguments.DimensionArgument;
 import net.minecraft.locale.Language;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.server.permissions.PermissionProviderCheck;
 import net.minecraft.util.Util;
 
 public class DimensionTitleCommand {
     public static void register(CommandDispatcher<CommandSourceStack> dispatcher, CommandBuildContext context, Commands.CommandSelection environment) {
         dispatcher.register(Commands
             .literal("dimensiontitle")
-                .requires(source -> new PermissionProviderCheck(Commands.LEVEL_GAMEMASTERS).test(source))
+                .requires(Commands.hasPermission(CommandPermissionLevels.LEVEL_GAMEMASTERS))
             .then(Commands.argument("dimension", DimensionArgument.dimension())
                 .executes((ctx) -> displayTitle(ctx.getSource(), DimensionArgument.getDimension(ctx, "dimension")))));
     }

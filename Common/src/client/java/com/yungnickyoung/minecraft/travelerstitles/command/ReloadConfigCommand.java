@@ -7,15 +7,15 @@ import com.yungnickyoung.minecraft.travelerstitles.services.ClientServices;
 import com.yungnickyoung.minecraft.travelerstitles.services.Services;
 import net.minecraft.commands.CommandBuildContext;
 import net.minecraft.commands.CommandSourceStack;
+import net.minecraft.commands.CommandPermissionLevels;
 import net.minecraft.commands.Commands;
 import net.minecraft.network.chat.Component;
-import net.minecraft.server.permissions.PermissionProviderCheck;
 
 public class ReloadConfigCommand {
     public static void register(CommandDispatcher<CommandSourceStack> dispatcher, CommandBuildContext context, Commands.CommandSelection environment) {
         dispatcher.register(Commands
             .literal("tt_reload")
-            .requires(source -> new PermissionProviderCheck(Commands.LEVEL_GAMEMASTERS).test(source))
+            .requires(Commands.hasPermission(CommandPermissionLevels.LEVEL_GAMEMASTERS))
             .executes(ctx -> reloadConfig(ctx.getSource())));
     }
 

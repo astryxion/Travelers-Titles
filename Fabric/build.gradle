@@ -7,6 +7,7 @@ plugins {
 
 repositories {
     maven { url "https://maven.shedaniel.me/" }
+    maven { url "https://maven.architectury.dev" }
     maven { url "https://maven.terraformersmc.com/releases/" }
 }
 
@@ -30,10 +31,6 @@ loom {
     def aw = file("src/main/resources/${mod_id}.accesswidener")
     if (aw.exists()) {
         accessWidenerPath.set(aw)
-    }
-
-    mixin {
-        defaultRefmapName.set("${mod_id}.refmap.json")
     }
 
     runs {

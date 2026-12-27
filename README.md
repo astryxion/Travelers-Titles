@@ -2,7 +2,7 @@
 
 Epic, RPG-like titles when entering biomes & dimensions.
 
-Supports **NeoForge** and **Fabric** for Minecraft **26.2+**.
+Supports **NeoForge** and **Fabric** for Minecraft **26.3+**.
 
 **Repository:** [https://github.com/astryxion/Travelers-Titles](https://github.com/astryxion/Travelers-Titles)
 

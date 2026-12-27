@@ -11,12 +11,11 @@ import org.spongepowered.asm.mixin.injection.Redirect;
 @Mixin(ModelManager.class)
 public class ModelManagerAnimationSharedStateMixin {
     @Redirect(
-        method = "reload",
+        method = "reload(Lnet/minecraft/server/packs/resources/PreparableReloadListener$SharedState;Ljava/util/concurrent/Executor;Lnet/minecraft/server/packs/resources/PreparableReloadListener$PreparationBarrier;Ljava/util/concurrent/Executor;)Ljava/util/concurrent/CompletableFuture;",
         at = @At(
             value = "INVOKE",
             target = "Lnet/minecraft/server/packs/resources/PreparableReloadListener$SharedState;get(Lnet/minecraft/server/packs/resources/PreparableReloadListener$StateKey;)Ljava/lang/Object;",
-            // 26.1: first SharedState#get in reload is AtlasManager.PENDING_STITCH; animation state is the next get.
-            ordinal = 1
+            ordinal = 0
         )
     )
     private Object travelerstitles_redirectAnimationSharedGet(

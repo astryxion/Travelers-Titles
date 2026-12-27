@@ -18,10 +18,6 @@ loom {
             sourceSet sourceSets.client
         }
     }
-
-    mixin {
-        defaultRefmapName.set("${mod_id}.refmap.json")
-    }
 }
 
 configurations {

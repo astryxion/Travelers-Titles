@@ -8,12 +8,12 @@ import com.yungnickyoung.minecraft.travelerstitles.TravelersTitlesCommon;
 import net.minecraft.commands.CommandBuildContext;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
-import net.minecraft.commands.arguments.ResourceOrTagKeyArgument;
+import net.minecraft.commands.CommandPermissionLevels;
+import net.minecraft.commands.arguments.ResourceOrTagArgument;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.locale.Language;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
-import net.minecraft.server.permissions.PermissionProviderCheck;
 import net.minecraft.util.Util;
 import net.minecraft.world.level.biome.Biome;
 
@@ -26,12 +26,12 @@ public class BiomeTitleCommand {
 
     public static void register(CommandDispatcher<CommandSourceStack> dispatcher, CommandBuildContext context, Commands.CommandSelection environment) {
         dispatcher.register(Commands.literal("biometitle")
-                .requires(source -> new PermissionProviderCheck(Commands.LEVEL_GAMEMASTERS).test(source))
-                .then(Commands.argument("biome", ResourceOrTagKeyArgument.resourceOrTagKey(Registries.BIOME))
-                        .executes((ctx) -> displayTitle(ctx.getSource(), ResourceOrTagKeyArgument.getResourceOrTagKey(ctx, "biome", Registries.BIOME, INVALID_BIOME_EXCEPTION)))));
+                .requires(Commands.hasPermission(CommandPermissionLevels.LEVEL_GAMEMASTERS))
+                .then(Commands.argument("biome", ResourceOrTagArgument.resourceOrTag(Registries.BIOME))
+                        .executes((ctx) -> displayTitle(ctx.getSource(), ResourceOrTagArgument.getResourceOrTag(ctx, "biome", Registries.BIOME)))));
     }
 
-    public static int displayTitle(CommandSourceStack commandSource, ResourceOrTagKeyArgument.Result<Biome> biomeResult) throws CommandSyntaxException {
+    public static int displayTitle(CommandSourceStack commandSource, ResourceOrTagArgument.Result<Biome> biomeResult) throws CommandSyntaxException {
         Identifier biomeBaseKey = Identifier.tryParse(biomeResult.asPrintable());
         if (biomeBaseKey == null) {
             throw INVALID_BIOME_EXCEPTION.create(biomeResult.asPrintable());
